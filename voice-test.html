@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>음성 시험 (교사용)</title>
+<style>
+  body { font-family: "Pretendard", system-ui, sans-serif; background: #FAF8F3; color: #2B3A55; margin: 0; padding: 20px; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 4px 0 14px; color: #5a6680; font-size: 15px; }
+  h2 { font-size: 18px; margin: 22px 0 10px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  button { min-width: 64px; min-height: 56px; padding: 6px 12px; border-radius: 14px; border: 1px solid #ddd5c6;
+           background: #fff; font-size: 20px; font-weight: 700; color: #2B3A55; cursor: pointer; }
+  button small { display: block; font-size: 12px; font-weight: 400; color: #8a93a6; }
+  button:active { background: #e8eef7; }
+  #voice { font-size: 13px; color: #8a93a6; }
+</style>
+</head>
+<body>
+<h1>음성 시험 (교사용)</h1>
+<p>버튼을 누르면 앱과 같은 음성·속도로 읽어요. "에이"처럼 들리는 버튼을 알려 주세요.</p>
+<div id="voice"></div>
+
+<h2>A 후보</h2>
+<div class="grid" id="a"></div>
+
+<h2>26글자 (지금 앱에 넣은 철자)</h2>
+<div class="grid" id="all"></div>
+
+<script>
+  var aCandidates = ["eh", "ey", "eigh", "a.", "a", "A.", "ay"];
+  var names = { A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "gee", H: "aitch", I: "eye", J: "jay",
+    K: "kay", L: "el", M: "em", N: "en", O: "oh", P: "pee", Q: "cue", R: "are", S: "ess", T: "tee", U: "you",
+    V: "vee", W: "double you", X: "ex", Y: "why", Z: "zee" };
+
+  // 앱(app.js)과 같은 방식으로 음성 고르기
+  var voice = null;
+  function pickVoice() {
+    var vs = speechSynthesis.getVoices() || [];
+    var us = vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); });
+    var en = vs.filter(function (v) { return /^en/i.test(v.lang); });
+    var pool = us.length ? us : en;
+    voice = pool.filter(function (v) { return /samantha|google us english|zira|aria|jenny|female/i.test(v.name); })[0] ||
+      pool.filter(function (v) { return v.localService; })[0] || pool[0] || null;
+    document.getElementById("voice").textContent = "사용 중인 음성: " + (voice ? voice.name + " (" + voice.lang + ")" : "찾는 중…");
+  }
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+
+  function say(t) {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = "en-US"; if (voice) u.voice = voice; u.rate = 0.8;
+    speechSynthesis.speak(u);
+  }
+  function btn(label, text) {
+    var b = document.createElement("button");
+    b.innerHTML = label + (text !== label ? "<small>" + text + "</small>" : "");
+    b.onclick = function () { say(text); };
+    return b;
+  }
+  aCandidates.forEach(function (t, i) { document.getElementById("a").appendChild(btn((i + 1) + "번", t)); });
+  Object.keys(names).forEach(function (k) { document.getElementById("all").appendChild(btn(k, names[k])); });
+</script>
+</body>
+</html>
