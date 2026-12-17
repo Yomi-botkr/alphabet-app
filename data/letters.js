@@ -39,7 +39,7 @@
   //   대문자 "A"를 그대로 보내면 기기에 따라 "capital A(캐피털 에이)"로 읽기 때문에 철자로 보냅니다.
   //   어떤 글자 발음이 어색하면 여기 철자만 고치면 됩니다.
   const names = {
-    A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "gee",
+    A: "ey", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "gee",
     H: "aitch", I: "eye", J: "jay", K: "kay", L: "el", M: "em", N: "en",
     O: "oh", P: "pee", Q: "cue", R: "are", S: "ess", T: "tee", U: "you",
     V: "vee", W: "double you", X: "ex", Y: "why", Z: "zee"
