@@ -180,11 +180,12 @@ img { -webkit-user-drag: none; }
 /* ① 보고 듣기 */
 .big-letters {
   display: flex; gap: 40px; align-items: baseline; justify-content: center;
-  background: var(--card); border-radius: 28px; padding: 26px 60px;
-  box-shadow: var(--shadow); margin-bottom: 26px;
+  background: var(--card); border: none; border-radius: 28px; padding: 26px 60px;
+  box-shadow: var(--shadow); margin-bottom: 26px; cursor: pointer;
+  font-family: var(--font-en); font-size: 160px; line-height: 1.05; font-weight: 700; color: var(--ink);
 }
-.big-letters button { border: none; background: none; padding: 0; font-family: var(--font-en); font-size: 160px; line-height: 1.05; font-weight: 700; color: var(--ink); }
-.big-letters button:last-child { color: var(--accent); }
+.big-letters .low { color: var(--accent); }
+.big-letters:active { transform: scale(.98); }
 
 /* ② 따라 쓰기 */
 .write-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
@@ -347,7 +348,7 @@ img { -webkit-user-drag: none; }
 @media (max-width: 620px) {
   body { font-size: 16px; }
   .big-letters { padding: 18px 30px; gap: 24px; }
-  .big-letters button { font-size: 110px; }
+  .big-letters { font-size: 110px; }
   .option { width: 92px; height: 92px; font-size: 56px; }
   .word-card { width: 150px; }
   .pic { width: 110px; height: 110px; }

@@ -286,8 +286,9 @@
     var L = S.L;
     render(lessonFrame(
       '<p class="hint">글자를 보고 소리를 들어 보세요.</p>' +
-      '<div class="big-letters"><button class="say" aria-label="' + L.upper + ' 소리 듣기">' + L.upper + '</button>' +
-      '<button class="say" aria-label="' + L.lower + ' 소리 듣기">' + L.lower + "</button></div>" +
+      // 대문자·소문자를 한 카드로 묶어, 어디를 눌러도 글자 이름을 한 번만 읽음
+      '<button class="big-letters say" aria-label="' + L.upper + ' 소리 듣기">' +
+      '<span class="up">' + L.upper + '</span><span class="low">' + L.lower + "</span></button>" +
       '<button class="sound-btn" id="say" aria-label="소리 듣기">🔊</button>'
     ));
     bindFrame();
