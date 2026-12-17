@@ -357,3 +357,40 @@ img { -webkit-user-drag: none; }
   .map-grid { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
   .tile .en { font-size: 26px; }
 }
+
+/* =========================================================
+   테마: 파스텔 캔디 (2026-12 적용)
+   - 색은 맨 위 :root 값을 이 아래에서 덮어씁니다. 색만 바꾸려면 이 부분의 :root를 고치세요.
+   ========================================================= */
+:root {
+  --bg: #FFF6F8; --card: #FFFFFF; --ink: #4A3F5C; --ink-soft: #8C7FA0; --line: #F1DCE4;
+  --accent: #F28DB2; --accent-soft: #FDE6EF; --good: #4FB39A; --good-soft: #DFF5EE;
+  --bad: #E8826A; --bad-soft: #FDE9E3; --star: #FFC94D; --radius: 26px;
+  --shadow: 0 6px 0 rgba(242, 141, 178, .18), 0 8px 20px rgba(74, 63, 92, .06);
+  /* 따라 쓰기 획순 색 */
+  --stroke-anim: #F28DB2; --stroke-badge: #6FBFA8; --stroke-guide: #E2C6D3;
+}
+body { background: radial-gradient(circle at 10% 10%, #FFE9F1 0, transparent 30%), radial-gradient(circle at 90% 85%, #E4F7F1 0, transparent 32%), var(--bg); background-attachment: fixed; }
+.btn { border-radius: 22px; border-width: 3px; box-shadow: 0 4px 0 var(--line); }
+.btn.primary { box-shadow: 0 5px 0 #D46A93; }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+.icon-btn { border-width: 3px; box-shadow: 0 4px 0 var(--line); }
+.sound-btn { box-shadow: 0 6px 0 #D46A93; }
+.home .logo { color: var(--accent); text-shadow: 4px 4px 0 #FFE0EC; }
+.home .logo b { color: #7FC8B5; }
+.tile { border: none; box-shadow: 0 5px 0 rgba(0,0,0,.06); }
+.map-grid .tile:nth-child(5n+1) { background: #FFE3EC; }
+.map-grid .tile:nth-child(5n+2) { background: #E2F5EF; }
+.map-grid .tile:nth-child(5n+3) { background: #ECE6FA; }
+.map-grid .tile:nth-child(5n+4) { background: #FFF1D6; }
+.map-grid .tile:nth-child(5n+5) { background: #E1EFFB; }
+.map-grid .tile.locked { background: #F6F0F2 !important; color: #CFC3C9; }
+.tile.current { outline: 4px solid var(--accent); outline-offset: 3px; }
+.tile.current::after { content: "♥ 지금"; }
+.big-letters, .pair-target, .word-card, .option, .panel, .write-box, .quiz-prompt .pic { border-radius: 32px; }
+.big-letters .low { color: var(--accent); }
+.option, .word-card, .pair-target { border-width: 3px; box-shadow: 0 6px 0 var(--line); }
+.dots span.on { background: var(--accent); transform: scale(1.25); }
+.dots span.done { background: #F8C3D7; }
+.word .hl { color: var(--accent); }
+.board .cell.got { border-color: var(--star); }
