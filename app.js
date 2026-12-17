@@ -347,8 +347,17 @@
     updateWriteUI();
   }
 
+  // 디자인(style.css)의 색을 그대로 가져옴
+  function cssColor(name, fallback) {
+    var v = getComputedStyle(document.documentElement).getPropertyValue(name);
+    return (v && v.trim()) || fallback;
+  }
+
   // 4줄 칸 + 점선 글자 + 획순 애니메이션 + 손가락 쓰기 캔버스
   function buildWritePad(box, glyph, onInk) {
+    var ANIM = cssColor("--stroke-anim", "#4A7BB7");    // 획순 애니메이션 선
+    var BADGE = cssColor("--stroke-badge", "#D9735B");  // 획 번호 동그라미
+    var GUIDE = cssColor("--stroke-guide", "#BFC6D2");  // 점선 안내 글자
     var VH = 110;
     var gw = glyph.w;
     var VW = Math.max(gw + 70, 120);
@@ -376,7 +385,7 @@
       var p = document.createElementNS(SVGNS, "path");
       p.setAttribute("d", d);
       p.setAttribute("fill", "none");
-      p.setAttribute("stroke", "#BFC6D2");
+      p.setAttribute("stroke", GUIDE);
       p.setAttribute("stroke-width", 2.2);
       p.setAttribute("stroke-linecap", "round");
       p.setAttribute("stroke-linejoin", "round");
@@ -462,7 +471,7 @@
         var p = document.createElementNS(SVGNS, "path");
         p.setAttribute("d", d);
         p.setAttribute("fill", "none");
-        p.setAttribute("stroke", "#4A7BB7");
+        p.setAttribute("stroke", ANIM);
         p.setAttribute("stroke-width", 4.2);
         p.setAttribute("stroke-linecap", "round");
         p.setAttribute("stroke-linejoin", "round");
@@ -485,7 +494,7 @@
         badge.style.opacity = "0";
         var c = document.createElementNS(SVGNS, "circle");
         c.setAttribute("cx", start.x); c.setAttribute("cy", start.y); c.setAttribute("r", 4.6);
-        c.setAttribute("fill", "#D9735B");
+        c.setAttribute("fill", BADGE);
         var tx = document.createElementNS(SVGNS, "text");
         tx.setAttribute("x", start.x); tx.setAttribute("y", start.y + 2.4);
         tx.setAttribute("text-anchor", "middle");
