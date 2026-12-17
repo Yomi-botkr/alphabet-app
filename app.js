@@ -159,7 +159,8 @@
     }
     tts(text);
   }
-  function sayLetter(L) { playSound("letter_" + L.lower, L.upper); }
+  // 글자 이름은 철자("ay", "bee" …)로 읽어 "capital A"처럼 읽히지 않게 함 (data/letters.js의 names)
+  function sayLetter(L) { playSound("letter_" + L.lower, L.name || L.upper); }
   function sayWord(w) { playSound("word_" + w.word, w.say); }
   function flash(btn) {
     if (!btn) return;

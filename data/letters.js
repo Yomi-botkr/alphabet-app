@@ -2,6 +2,7 @@
    알파벳 데이터
    - words: 예시 단어 3개 (word = 그림 파일 이름에 쓰는 단어, show = 화면 표시, say = 음성으로 읽을 말)
    - confusables / confusablesUpper: 퀴즈·짝 찾기에서 먼저 쓰는 헷갈리는 오답 후보
+   - names: 글자 이름을 소리로 읽을 때 쓰는 철자
    - soundPos: "start" = 첫소리, "end" = 끝소리 (X만 해당)
    ========================================================= */
 (function () {
@@ -34,6 +35,16 @@
     ["Z", ["zebra", "zoo", "zipper"], "sxn", "SNX"]
   ];
 
+  // 글자 이름을 음성으로 읽을 때 쓰는 철자
+  //   대문자 "A"를 그대로 보내면 기기에 따라 "capital A(캐피털 에이)"로 읽기 때문에 철자로 보냅니다.
+  //   어떤 글자 발음이 어색하면 여기 철자만 고치면 됩니다.
+  const names = {
+    A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "gee",
+    H: "aitch", I: "eye", J: "jay", K: "kay", L: "el", M: "em", N: "en",
+    O: "oh", P: "pee", Q: "cue", R: "are", S: "ess", T: "tee", U: "you",
+    V: "vee", W: "double you", X: "ex", Y: "why", Z: "zee"
+  };
+
   // 화면 표시·발음이 파일 이름과 다른 단어
   const special = {
     yoyo: { show: "yo-yo", say: "yo-yo" }
@@ -46,6 +57,7 @@
       letter: upper,
       upper: upper,
       lower: lower,
+      name: names[upper],
       soundPos: upper === "X" ? "end" : "start",
       words: r[1].map(function (w) {
         const sp = special[w] || {};
